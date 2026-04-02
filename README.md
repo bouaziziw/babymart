@@ -83,11 +83,3 @@ babyshop/
 ## 🔐 Environment Variables
 
 We have included `.env.example` files in each application directory. Please refer to [SETUP.md](docs/SETUP.md) for a guide on where to get all the required API keys.
-
----
-
-## 📞 Support & Customization
-
-If you need help customizing this project or have any questions, please reach out!
-
-**Created with ❤️ by ReactBD**

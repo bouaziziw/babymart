@@ -1,0 +1,51 @@
+{
+  "name": "babymart-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "babymart e-commerce platform monorepo",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "turbo build",
+    "build:packages": "pnpm run build --filter=@babymart/types --filter=@babymart/ui --filter=@babymart/config",
+    "setup": "pnpm install && pnpm run build:packages",
+    "dev": "turbo dev --filter=@babymart/web --filter=@babymart/admin --filter=@babymart/api --parallel",
+    "dev:web": "turbo dev --filter=@babymart/web",
+    "dev:admin": "turbo dev --filter=@babymart/admin",
+    "dev:api": "turbo dev --filter=@babymart/api",
+    "dev:mobile": "turbo dev --filter=@babymart/mobile",
+    "dev:all": "turbo dev --parallel",
+    "ios": "turbo run ios --filter=@babymart/mobile",
+    "android": "turbo run android --filter=@babymart/mobile",
+    "webhook:api": "stripe listen --forward-to localhost:8000/api/payment/webhook",
+    "webhook:web": "stripe listen --forward-to localhost:3000/api/stripe-webhook",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "clean": "turbo clean",
+    "type-check": "turbo type-check"
+  },
+  "devDependencies": {
+    "@turbo/gen": "^2.8.9",
+    "@typescript-eslint/eslint-plugin": "^8.55.0",
+    "@typescript-eslint/parser": "^8.55.0",
+    "eslint": "^10.0.0",
+    "prettier": "^3.8.1",
+    "turbo": "^2.8.9",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/minimatch": "^5.1.2"
+    }
+  },
+  "dependencies": {
+    "chalk-ts": "^1.0.1",
+    "mongodb": "^7.1.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.13.0"
+  }
+}
